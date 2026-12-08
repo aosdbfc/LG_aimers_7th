@@ -1,0 +1,8 @@
+data/*
+!data/README.md
+runs/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+catboost_info/
+*.py[cod]

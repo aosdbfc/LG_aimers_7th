@@ -31,10 +31,16 @@
 | LSTM | 0.7185 | 0.8192 | 5.130 |
 | TCN | 0.7476 | 0.8384 | 5.272 |
 | 경량 N-HiTS | 0.7533 | 0.8161 | 5.521 |
+| PatchTST 계열 | 0.7455 | 0.8104 | 5.329 |
+| iTransformer 계열 | 0.8285 | 0.8665 | 5.103 |
+| TimeXer 계열 | 0.7651 | 0.8320 | 5.061 |
+| WPMixer 계열 | 0.7651 | 0.8501 | 5.399 |
 
 - LightGBM의 기본 lag에 파생변수를 더하자 양수 SMAPE가 **0.6701 → 0.5981**로 낮아졌습니다. 최근 7일 평균은 전체 Gain의 54.7%를 차지했습니다. 검증 TreeSHAP에서는 판매 간헐성 피처가 기여 절댓값 합의 22.7%를 차지했고, 달력을 뺐을 때 SMAPE가 0.0389 증가했습니다.
 - 같은 요일 평균은 기준 모델에서 유효했습니다. LightGBM에서는 해당 블록을 빼도 SMAPE가 비슷했고, week lag와 달력 변수로 일부 신호가 겹칠 가능성이 있습니다.
 - CatBoost에서 판매 여부와 수량을 나눠 예측하자 SMAPE가 **0.6935 → 0.6033**으로 낮아졌습니다. Optuna 설정은 담하·미라시아 평균을 낮췄고, 9개 업장 평균은 기본 설정과 비슷했습니다.
+
+신규 신경망 중 PatchTST 계열의 양수 SMAPE가 **0.7455**, TimeXer 계열의 전체 MAE가 **5.061**로 각 지표에서 가장 낮았습니다. 전체 실험에서 가장 낮은 양수 SMAPE는 **0.5962**를 기록한 LightGBM Tweedie 설정입니다. [모델 구조와 비교 해석](docs/modern_forecasters.md)
 
 [전체 실험 결과](reports/backtest.csv) · [피처 중요도](reports/lightgbm_importance.csv) · [블록 제거 실험](reports/lightgbm_ablation.csv) · [업장별 결과](reports/backtest_by_venue.csv)
 
@@ -50,6 +56,10 @@
 | [05 · LSTM](notebooks/05_lstm.ipynb) | 공식 베이스라인 기반의 글로벌 다중 출력 모델 |
 | [06 · TCN](notebooks/06_tcn.ipynb) | 인과 팽창 합성곱과 잔차 학습 |
 | [07 · 경량 N-HiTS](notebooks/07_nhits.ipynb) | 다중 해상도 풀링, backcast와 계층적 보간 |
+| [08 · PatchTST 계열](notebooks/08_patchtst.ipynb) | 7일 패치와 주차 간 self-attention |
+| [09 · iTransformer 계열](notebooks/09_itransformer.ipynb) | 판매·관측 마스크·달력 변수 토큰 간 self-attention |
+| [10 · TimeXer 계열](notebooks/10_timexer.ipynb) | 주간 판매 패치와 달력 변수의 cross-attention |
+| [11 · WPMixer 계열](notebooks/11_wpmixer.ipynb) | 2단계 Haar 분해, 패치 혼합과 역변환 |
 
 ## 실행
 
